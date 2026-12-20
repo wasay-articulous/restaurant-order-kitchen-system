@@ -1,0 +1,8 @@
+target/
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+db.properties
+tablet_config.txt
+*.log
