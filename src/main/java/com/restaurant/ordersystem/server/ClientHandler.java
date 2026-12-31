@@ -5,54 +5,44 @@
 package com.restaurant.ordersystem.server;
 
 import com.restaurant.ordersystem.model.*;
-import java.io.*;
-import java.net.Socket;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ClientHandler implements Runnable {
-    private final Socket socket;
+// The protocol logic for ONE connected screen. The same class serves Swing apps (SocketConnection)
+// and browsers (WebSocketConnection), so both follow exactly the same rules and permissions.
+public class ClientHandler {
+    private final ClientConnection connection;
     private final OrderServer server;
     private final RestaurantService service;
-    private final PrintWriter out;
 
     // Who is on the other end: a logged-in staff member, or a guest tablet
-        private volatile Role role = null; // null = guest (customer tablet)
+    private volatile Role role = null; // null = guest (customer tablet)
     private volatile int staffId = -1;
-    private int tableNumber = -1;      // set by a tablet with TABLE|n
+    private volatile int tableNumber = -1;      // set by a tablet with TABLE|n
 
-    public ClientHandler(Socket socket, OrderServer server, RestaurantService service) throws IOException {
-        this.socket = socket;
+    public ClientHandler(ClientConnection connection, OrderServer server, RestaurantService service) {
+        this.connection = connection;
         this.server = server;
         this.service = service;
-        // Ready to send before this client is added to the broadcast list
-        this.out = new PrintWriter(socket.getOutputStream(), true);
-    }
-
-    @Override
-    public void run() {
-        try (BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
-            String line;
-            while ((line = in.readLine()) != null) {   // waits (sleeps) until a message arrives
-                handle(line);
-            }
-        } catch (IOException e) {
-            // screen closed or connection dropped
-        } finally {
-            server.removeClient(this);
-            try { socket.close(); } catch (IOException ignored) { }
-        }
     }
 
     // Locked so two threads can't write to this screen at the same time
     public synchronized void send(String message) {
-        out.println(message);
+        connection.send(message);
     }
 
-        public synchronized int getStaffId() {
+    // The screen went away (socket closed or WebSocket closed): same cleanup for both kinds
+    public void disconnected() {
+        role = null;
+        staffId = -1;
+        server.removeClient(this);
+        connection.close();
+    }
+
+    public synchronized int getStaffId() {
         return staffId;
     }
 
@@ -121,7 +111,8 @@ public class ClientHandler implements Runnable {
         send(sb.toString());
     }
 
-    private void handle(String line) {
+    // One incoming protocol line, e.g. "PLACE|3|MAIN|4:1,5:2"
+    public void handle(String line) {
         String[] p = line.split("\\|", -1);
         try {
             switch (p[0]) {
