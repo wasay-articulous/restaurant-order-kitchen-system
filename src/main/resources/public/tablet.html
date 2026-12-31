@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Menu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- First run: a manager signs in and picks this tablet's table (same rules as the Swing setup dialog) -->
+  <main class="center-page hidden" id="setupPage">
+    <form class="card center-card" id="setupForm" novalidate>
+      <h1>Set up this tablet</h1>
+      <p class="lead">A manager signs in and picks which table this tablet is on.</p>
+      <label class="field"><span>Manager username</span>
+        <input class="input" id="setupUser" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><span>Password</span>
+        <input class="input" id="setupPass" type="password" autocomplete="current-password"></label>
+      <label class="field"><span>This tablet is table</span>
+        <select class="select" id="setupTable"></select></label>
+      <p class="form-status" id="setupStatus" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline hidden" id="setupCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="setupSave">Save</button>
+      </div>
+    </form>
+  </main>
+
+  <div class="tablet-app hidden" id="tabletPage">
+    <main class="menu-area">
+      <header class="menu-head">
+        <div class="title-row">
+          <h1 class="table-title" id="tableTitle">Table</h1>
+          <span class="hint">Tap a dish to add it to your order</span>
+        </div>
+        <button type="button" class="icon-btn" id="gearBtn" aria-label="Tablet setup (manager)" title="Tablet setup (manager)"></button>
+      </header>
+      <nav class="pills" id="pills" aria-label="Menu categories"></nav>
+      <div class="menu-scroll" id="menu"></div>
+    </main>
+
+    <aside class="cart-panel" aria-label="Your cart and orders">
+      <div class="cart-scroll">
+        <h2>Your cart</h2>
+        <div id="billNote"></div>
+        <div class="cart-rows" id="cartRows"></div>
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">Rs 0</strong></div>
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="placeBtn">Place order</button>
+        <h2 class="orders-title">Your orders</h2>
+        <div class="orders" id="orders"></div>
+      </div>
+      <div class="cart-foot">
+        <button type="button" class="btn btn-lg btn-block" id="billBtn">Request bill</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- After the waiter or manager ends the table -->
+  <div class="thanks hidden" id="thanks">
+    <div class="card thanks-card">
+      <div class="thanks-icon" id="thanksIcon"></div>
+      <h1>Thank you!</h1>
+      <p class="muted">We hope you enjoyed your meal.</p>
+      <div class="muted">Your bill</div>
+      <div class="bill-amount" id="thanksTotal"></div>
+      <button type="button" class="btn btn-primary btn-lg" id="thanksDone">Start a new order</button>
+      <p class="muted" id="thanksCountdown"></p>
+    </div>
+  </div>
+
+  <script src="ui.js"></script>
+  <script src="socket.js"></script>
+  <script src="tablet.js"></script>
+</body>
+</html>

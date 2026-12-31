@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff login</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ---------- Login ---------- -->
+  <main class="center-page hidden" id="loginPage">
+    <form class="card center-card" id="loginForm" novalidate>
+      <div class="brand" id="loginBrand"></div>
+      <h1>Staff login</h1>
+      <p class="lead">Kitchen, waiters and the manager sign in here.</p>
+      <label class="field"><span>Username</span>
+        <input class="input" id="loginUser" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><span>Password</span>
+        <input class="input" id="loginPass" type="password" autocomplete="current-password"></label>
+      <p class="form-status" id="loginStatus" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Log in</button>
+      <a class="btn btn-outline btn-block" href="index.html">Back to start</a>
+    </form>
+  </main>
+
+  <!-- ---------- Kitchen (dark) ---------- -->
+  <div class="staff-app hidden" id="kitchenPage">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">Kitchen</span>
+        <div class="seg" role="tablist" aria-label="Kitchen views">
+          <button type="button" class="seg-btn active" role="tab" data-ktab="orders">Orders</button>
+          <button type="button" class="seg-btn" role="tab" data-ktab="menu">Menu</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="live"><span class="live-dot"></span><span class="when-online">Live</span><span class="when-offline">Offline</span></span>
+        <span class="who" data-who></span>
+        <button type="button" class="link-btn" data-logout>Log out</button>
+      </div>
+    </header>
+    <main class="board" id="kOrders">
+      <div class="columns">
+        <section aria-labelledby="kNewTitle">
+          <div class="col-head"><span class="col-square sq-new"></span><h2 class="col-title" id="kNewTitle">New</h2><span class="col-count" id="kNewCount"></span></div>
+          <div class="tickets" id="kNew"></div>
+        </section>
+        <section aria-labelledby="kPrepTitle">
+          <div class="col-head"><span class="col-square sq-preparing"></span><h2 class="col-title" id="kPrepTitle">Preparing</h2><span class="col-count" id="kPrepCount"></span></div>
+          <div class="tickets" id="kPrep"></div>
+        </section>
+      </div>
+    </main>
+    <main class="menu-tab hidden" id="kMenu">
+      <div class="card menu-card">
+        <h2 class="card-title">Menu</h2>
+        <p class="lead">Switch a dish off when it runs out. Tablets update straight away.</p>
+        <table class="menu-list">
+          <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Available</th></tr></thead>
+          <tbody id="kMenuRows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- ---------- Waiter ---------- -->
+  <div class="staff-app hidden" id="waiterPage">
+    <header class="topbar">
+      <div class="topbar-left"><span class="topbar-title">Waiter</span></div>
+      <div class="topbar-right">
+        <span class="live"><span class="live-dot"></span><span class="when-online">Live</span><span class="when-offline">Offline</span></span>
+        <span class="who" data-who></span>
+        <button type="button" class="link-btn" data-logout>Log out</button>
+      </div>
+    </header>
+    <div class="waiter-body">
+      <main class="board">
+        <div class="columns">
+          <section aria-labelledby="wReadyTitle">
+            <div class="col-head"><span class="col-square sq-ready"></span><h2 class="col-title" id="wReadyTitle">Ready</h2><span class="col-count" id="wReadyCount"></span></div>
+            <div class="tickets" id="wReady"></div>
+          </section>
+          <section aria-labelledby="wServingTitle">
+            <div class="col-head"><span class="col-square sq-serving"></span><h2 class="col-title" id="wServingTitle">On its way</h2><span class="col-count" id="wServingCount"></span></div>
+            <div class="tickets" id="wServing"></div>
+          </section>
+        </div>
+      </main>
+      <aside class="side">
+        <div class="card side-card">
+          <h2 class="card-title">Bill requests</h2>
+          <div class="bill-list" id="wBills"></div>
+        </div>
+        <div class="card side-card">
+          <h2 class="card-title">End a visit</h2>
+          <label class="field"><span>Table</span><select class="select" id="wEndTable"></select></label>
+          <button type="button" class="btn btn-primary btn-block" id="wEndBtn">End table and show bill</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ---------- Manager ---------- -->
+  <div class="manager-app hidden" id="managerPage">
+    <nav class="side-nav" aria-label="Manager sections">
+      <div class="section-label">Manager</div>
+      <button type="button" class="nav-item active" data-mpage="overview">Overview</button>
+      <button type="button" class="nav-item" data-mpage="menu">Menu</button>
+      <button type="button" class="nav-item" data-mpage="staff">Staff</button>
+      <button type="button" class="nav-item" data-mpage="tables">Tables</button>
+      <div class="nav-foot">
+        <div>Signed in as <span data-who></span></div>
+        <button type="button" class="link-btn" data-logout>Log out</button>
+      </div>
+    </nav>
+
+    <main class="mgr-main">
+      <section class="page" id="mOverview">
+        <div class="page-head">
+          <h1>Tonight's floor</h1>
+          <span class="live"><span class="live-dot"></span><span class="when-online">Live</span><span class="when-offline">Offline</span></span>
+        </div>
+        <div class="tiles" id="mTiles"></div>
+        <div class="overview-grid">
+          <div class="card orders-card">
+            <h2 class="card-title">Active orders</h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th class="col-course">Course</th><th class="col-table">Table</th><th class="col-type">Type</th><th>Items</th><th class="col-status">Status</th></tr></thead>
+                <tbody id="mOrders"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="card side-card">
+              <h2 class="card-title">Bill requests</h2>
+              <div class="bill-list" id="mBills"></div>
+            </div>
+            <div class="card side-card">
+              <h2 class="card-title">End a visit</h2>
+              <label class="field"><span>Table</span><select class="select" id="mEndTable"></select></label>
+              <button type="button" class="btn btn-primary btn-block" id="mEndBtn">End table and show bill</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="mMenu">
+        <div class="page-head"><h1>Menu</h1></div>
+        <div class="card admin-card">
+          <h2 class="card-title">Dishes</h2>
+          <p class="lead">Switch a dish off when it runs out. Tablets update straight away.</p>
+          <table class="menu-list">
+            <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Available</th></tr></thead>
+            <tbody id="mMenuRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page hidden" id="mStaff">
+        <div class="page-head"><h1>Staff</h1></div>
+        <div class="card admin-card">
+          <h2 class="card-title">Add a staff member</h2>
+          <p class="lead">Passwords are case-sensitive.</p>
+          <form class="add-form" id="mStaffForm" novalidate>
+            <label class="field"><span>Username</span><input class="input" id="mStaffUser" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+            <label class="field"><span>Password</span><input class="input" id="mStaffPass" autocomplete="new-password"></label>
+            <label class="field narrow"><span>Role</span>
+              <select class="select" id="mStaffRole">
+                <option value="WAITER">Waiter</option>
+                <option value="KITCHEN">Kitchen</option>
+                <option value="MANAGER">Manager</option>
+              </select></label>
+            <button type="submit" class="btn btn-primary">Add staff</button>
+          </form>
+          <table class="data-table">
+            <thead><tr><th>Username</th><th>Role</th><th class="actions-cell">Actions</th></tr></thead>
+            <tbody id="mStaffRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page hidden" id="mTables">
+        <div class="page-head"><h1>Tables</h1></div>
+        <div class="card admin-card">
+          <h2 class="card-title">Add a table</h2>
+          <p class="lead">A table with past orders can't be deleted.</p>
+          <form class="add-form" id="mTableForm" novalidate>
+            <label class="field narrow"><span>Table number</span><input class="input" id="mTableNum" inputmode="numeric" autocomplete="off"></label>
+            <button type="submit" class="btn btn-primary">Add table</button>
+          </form>
+          <table class="data-table">
+            <thead><tr><th>Table</th><th>Right now</th><th class="actions-cell">Actions</th></tr></thead>
+            <tbody id="mTableRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="ui.js"></script>
+  <script src="socket.js"></script>
+  <script src="staff-common.js"></script>
+  <script src="kitchen.js"></script>
+  <script src="waiter.js"></script>
+  <script src="manager.js"></script>
+  <script src="staff.js"></script>
+</body>
+</html>

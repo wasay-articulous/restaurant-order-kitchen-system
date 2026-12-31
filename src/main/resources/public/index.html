@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Order System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="center-page">
+    <div class="card center-card">
+      <div class="brand" id="brand"></div>
+      <h1>Welcome</h1>
+      <p class="lead">Choose how this device will be used.</p>
+      <div class="start-buttons">
+        <a class="btn btn-primary" href="tablet.html" id="tabletLink"></a>
+        <a class="btn btn-primary" href="staff.html" id="staffLink"></a>
+      </div>
+      <p class="start-hint">A tablet remembers its table number, so after setup you can bookmark the tablet page.</p>
+    </div>
+  </main>
+  <script src="ui.js"></script>
+  <script>
+    document.getElementById('brand').innerHTML = UI.icon('utensils') + '<span>Restaurant Order System</span>';
+    document.getElementById('tabletLink').innerHTML = UI.icon('tablet') + '<span>Customer tablet</span>';
+    document.getElementById('staffLink').innerHTML = UI.icon('user') + '<span>Staff login</span>';
+  </script>
+</body>
+</html>
